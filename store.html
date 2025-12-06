@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauri Creations • Store</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #86e1ff, #ffd4b8);
+        color: #222;
+    }
+
+    .header {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .logo {
+        width: 140px;
+        border-radius: 12px;
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .product-card {
+        background: #ffffffd6;
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        transition: 0.3s;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .product-img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .product-img:hover {
+        opacity: 0.9;
+    }
+
+    .product-content {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .product-name {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .price {
+        font-size: 18px;
+        margin: 6px 0;
+        font-weight: bold;
+        color: #c62828;
+    }
+
+    .btn-buy {
+        background: #0077ff;
+        padding: 10px 15px;
+        display: inline-block;
+        border-radius: 10px;
+        color: white;
+        margin-top: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-buy:hover {
+        background: #005fcc;
+    }
+
+    /* Fullscreen Image Viewer */
+    #fullscreen-viewer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.85);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        backdrop-filter: blur(4px);
+    }
+
+    #fullscreen-viewer img {
+        max-width: 92%;
+        max-height: 92%;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.4);
+        animation: fadein 0.25s ease;
+    }
+
+    @keyframes fadein {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <img src="logo-gauri.jpeg" class="logo" alt="Gauri Creations Logo">
+    <div class="title">Welcome to Gauri Creations Store</div>
+</div>
+
+<!-- Products Grid -->
+<div class="product-grid">
+
+    <!-- Rangoli Product -->
+    <div class="product-card">
+        <img src="rangoli.jpeg" class="product-img" onclick="openImage('rangoli.jpeg')">
+        <div class="product-content">
+            <div class="product-name">Mirror & Pom-Pom Floral Rangoli (Set of 2)</div>
+            <div class="price">₹229</div>
+            <a href="product-rangoli.html" class="btn-buy">View Product</a>
+        </div>
+    </div>
+
+    <!-- Lotus Tealight Product -->
+    <div class="product-card">
+        <img src="lotus-tealight.jpeg" class="product-img" onclick="openImage('lotus-tealight.jpeg')">
+        <div class="product-content">
+            <div class="product-name">Lotus Pom-Pom Tealight Holders (Set of 2)</div>
+            <div class="price">₹179</div>
+            <a href="product-lotus.html" class="btn-buy">View Product</a>
+        </div>
+    </div>
+
+    <!-- Shubh Labh Product -->
+    <div class="product-card">
+        <img src="shubh-labh.jpeg" class="product-img" onclick="openImage('shubh-labh.jpeg')">
+        <div class="product-content">
+            <div class="product-name">Shubh Labh Hanging Decor</div>
+            <div class="price">₹149</div>
+            <a href="product-shubhlabh.html" class="btn-buy">View Product</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Fullscreen Viewer -->
+<div id="fullscreen-viewer" onclick="closeImage()">
+    <img id="full-img" src="">
+</div>
+
+<!-- JS -->
+<script>
+function openImage(src) {
+    document.getElementById("full-img").src = src;
+    document.getElementById("fullscreen-viewer").style.display = "flex";
+}
+function closeImage() {
+    document.getElementById("fullscreen-viewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>

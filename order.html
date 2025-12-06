@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Details • Gauri Creations</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Poppins", sans-serif;
+        background: linear-gradient(135deg, #86e1ff, #ffd4b8);
+        padding: 25px;
+        text-align: center;
+        color: #222;
+    }
+
+    .logo {
+        width: 110px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    .card {
+        max-width: 480px;
+        margin: auto;
+        background: rgba(255, 255, 255, 0.65);
+        padding: 30px;
+        border-radius: 25px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    label {
+        font-size: 15px;
+        font-weight: 600;
+        margin-top: 12px;
+        display: block;
+        text-align: center;
+    }
+
+    input, textarea {
+        width: 90%;
+        margin: 0 auto;
+        display: block;
+        padding: 12px;
+        margin-top: 6px;
+        font-size: 15px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        background: #fafafa;
+        outline: none;
+        text-align: center;
+    }
+
+    textarea {
+        resize: none;
+        height: 90px;
+    }
+
+    .readonly {
+        background: #e8e8e8;
+        font-weight: 600;
+    }
+
+    .btn {
+        width: 90%;
+        padding: 15px;
+        margin-top: 25px;
+        background: #0077ff;
+        color: white;
+        border-radius: 14px;
+        border: none;
+        font-size: 17px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #005ed1;
+    }
+
+    .back {
+        margin-top: 20px;
+        display: block;
+        text-align: center;
+        color: #333;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .note {
+        font-size: 13px;
+        color: #444;
+        margin-top: 10px;
+    }
+</style>
+
+</head>
+<body>
+
+<img src="logo-gauri.jpeg" class="logo" alt="Gauri Creations Logo">
+
+<div class="card">
+
+    <h2>Order Details</h2>
+
+    <label>Product</label>
+    <input id="productName" class="readonly" type="text" readonly>
+
+    <label>Price</label>
+    <input id="productPrice" class="readonly" type="text" readonly>
+
+    <label>Your Name</label>
+    <input type="text" id="customerName" placeholder="Enter your full name" required>
+
+    <label>Mobile Number</label>
+    <input type="tel" id="customerPhone" placeholder="e.g. 9876543210" required>
+
+    <label>Delivery Address</label>
+    <textarea id="address" placeholder="Enter complete delivery address" required></textarea>
+
+    <label>Additional Notes (optional)</label>
+    <textarea id="notes" placeholder="Any special instructions?"></textarea>
+
+    <button class="btn" onclick="submitOrder()">Proceed to Payment</button>
+
+    <div class="note" id="statusMsg"></div>
+</div>
+
+<a href="store.html" class="back">← Back to Store</a>
+
+<script>
+
+    // Read product + price from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const prodName = urlParams.get("product") || "Unknown Product";
+    const prodPrice = urlParams.get("price") || "0";
+
+    document.getElementById("productName").value = prodName;
+    document.getElementById("productPrice").value = "₹" + prodPrice;
+
+
+    // 🔗 Backend URL (Google Apps Script)
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwNlvJTz2xBi4md3PwMk-1L4igbTayS5uPwjikpMmidULXTMt5XzfsD9ulXPw9rIE9r/exec";
+
+    async function submitOrder() {
+
+        const product = prodName;
+        const price   = prodPrice;
+        const name    = document.getElementById("customerName").value.trim();
+        const phone   = document.getElementById("customerPhone").value.trim();
+        const address = document.getElementById("address").value.trim();
+        const notes   = document.getElementById("notes").value.trim();
+        const statusMsg = document.getElementById("statusMsg");
+
+        if (!name || !phone || !address) {
+            alert("Please fill your Name, Mobile Number and Delivery Address.");
+            return;
+        }
+
+        statusMsg.textContent = "Submitting your order, please wait...";
+
+        const formData = new FormData();
+        formData.append("product", product);
+        formData.append("price", price);
+        formData.append("name", name);
+        formData.append("phone", phone);
+        formData.append("address", address);
+        formData.append("notes", notes);
+
+        try {
+            const res = await fetch(BACKEND_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+
+            if (!data.success) {
+                statusMsg.textContent = "Error: " + data.error;
+                return;
+            }
+
+            const orderId = data.orderId;
+
+            statusMsg.textContent = "Order placed! Redirecting to payment...";
+
+            setTimeout(() => {
+                window.location.href =
+                    "payment.html?orderId=" + encodeURIComponent(orderId) +
+                    "&product=" + encodeURIComponent(product) +
+                    "&price=" + encodeURIComponent(price) +
+                    "&name=" + encodeURIComponent(name) +
+                    "&phone=" + encodeURIComponent(phone) +
+                    "&address=" + encodeURIComponent(address) +
+                    "&notes=" + encodeURIComponent(notes);
+            }, 900);
+
+        } catch (err) {
+            statusMsg.textContent = "Network problem, please try again.";
+        }
+    }
+
+</script>
+
+</body>
+</html>
